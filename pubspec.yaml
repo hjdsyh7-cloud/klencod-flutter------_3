@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(AzkarApp());
+}
+
+class AzkarApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'أذكار الصباح والمساء',
+      theme: ThemeData(
+        primaryColor: Color(0xFF0D5C3F),
+        scaffoldBackgroundColor: Color(0xFFF7F3E8),
+        fontFamily: 'Cairo',
+      ),
+      home: HomePage(),
+    );
+  }
+}
+
+class Zekr {
+  final String text;
+  final String virtue;
+  final int count;
+  Zekr(this.text, this.virtue, this.count);
+}
+
+class HomePage extends StatefulWidget {
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int counter = 0;
+
+  List<Zekr> sabah = [
+    Zekr('أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'من قالها حين يصبح حفظه الله', 1),
+    Zekr('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'حطت خطاياه وإن كانت مثل زبد البحر', 100),
+    Zekr('أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', 'من قالها غفر الله له', 100),
+    Zekr('لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'كانت له عدل عشر رقاب', 10),
+    Zekr('بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', 'لم تضره فجأة بلاء', 3),
+    Zekr('أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', 'لم تضره شيء', 3),
+    Zekr('اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', 'سيد الاستغفار، من قالها موقناً دخل الجنة', 1),
+  ];
+
+  List<Zekr> masaa = [
+    Zekr('أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', 'من قالها حين يمسي حفظه الله', 1),
+    Zekr('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'حطت خطاياه وإن كانت مثل زبد البحر', 100),
+    Zekr('أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', 'من قالها غفر الله له', 100),
+    Zekr('بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', 'لم تضره فجأة بلاء', 3),
+    Zekr('أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', 'لم تضره شيء', 3),
+    Zekr('اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ', 'دعاء المساء', 1),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Color(0xFF0D5C3F),
+          centerTitle: true,
+          title: Text('أذكار الصباح والمساء', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+          bottom: TabBar(
+            indicatorColor: Colors.amber,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            tabs: [
+              Tab(text: '🌅 الصباح'),
+              Tab(text: '🌙 المساء'),
+              Tab(text: '📿 السبحة'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            buildList(sabah),
+            buildList(masaa),
+            buildCounter(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildList(List<Zekr> list) {
+    return ListView.builder(
+      padding: EdgeInsets.all(12),
+      itemCount: list.length,
+      itemBuilder: (context, index) {
+        return Card(
+          color: Colors.white,
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+          margin: EdgeInsets.only(bottom: 12),
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(list[index].text, textAlign: TextAlign.right, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 20, height: 1.8)),
+                SizedBox(height: 10),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(color: Color(0xFFE8F5E9), borderRadius: BorderRadius.circular(20)),
+                  child: Text('الفضل: ${list[index].virtue}', textAlign: TextAlign.right, style: TextStyle(color: Color(0xFF0D5C3F), fontSize: 13)),
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(backgroundColor: Color(0xFF0D5C3F), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
+                      child: Text('التكرار: ${list[index].count} مرة', style: TextStyle(color: Colors.white)),
+                    ),
+                    Icon(Icons.share, color: Colors.grey),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget buildCounter() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('سبحان الله وبحمده', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Color(0xFF0D5C3F))),
+          SizedBox(height: 20),
+          Container(
+            width: 200, height: 200,
+            decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)]),
+            child: Center(child: Text('$counter', style: TextStyle(fontSize: 60, fontWeight: FontWeight.bold, color: Color(0xFF0D5C3F)))),
+          ),
+          SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton(
+                onPressed: () { setState(() { counter++; }); },
+                style: ElevatedButton.styleFrom(backgroundColor: Color(0xFF0D5C3F), padding: EdgeInsets.symmetric(horizontal: 40, vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))),
+                child: Text('اضغط للتسبيح', style: TextStyle(color: Colors.white, fontSize: 18)),
+              ),
+              SizedBox(width: 10),
+              ElevatedButton(
+                onPressed: () { setState(() { counter = 0; }); },
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.red, shape: CircleBorder(), padding: EdgeInsets.all(15)),
+                child: Icon(Icons.refresh, color: Colors.white),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}Tab(text: '👤 من نحن'),
